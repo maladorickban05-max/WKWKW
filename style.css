@@ -1,0 +1,445 @@
+/* --- 1. GLOBAL RESET & BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #000;
+    font-family: 'Roboto', sans-serif;
+    scroll-behavior: smooth;
+    color: #fff;
+}
+
+/* --- 2. HERO / MAIN VIDEO SECTION --- */
+.main {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45); /* Darkens video for text readability */
+    z-index: 1;
+}
+
+/* --- 3. NAVIGATION BAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    transition: all 0.4s ease;
+}
+
+/* This class is added via JavaScript on scroll */
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+    padding: 15px 50px;
+    border-bottom: 1px solid #222;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.logo {
+    font-family: 'Michroma', sans-serif;
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Desktop Menu */
+.menu ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu ul li {
+    position: relative;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.menu ul li a:hover {
+    color: #ccc;
+}
+/* --- COMPACT & SMOOTH VERTICAL DROPDOWN --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown .submenu {
+    position: absolute;
+    /* Reduced distance: 20px instead of 100% to keep it close to the word */
+    top: 25px; 
+    left: 0;
+    background: transparent;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    
+    /* Smooth vertical growth logic */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    
+    /* Professional cubic-bezier for that 'fluid' feel */
+    transition: 
+        max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+        opacity 0.4s ease,
+        visibility 0.4s;
+}
+
+.dropdown:hover .submenu {
+    /* Set to a value larger than your list height */
+    max-height: 400px; 
+    opacity: 1;
+    visibility: visible;
+    /* Adds a tiny bit of breathing room at the top of the list */
+    padding-top: 10px; 
+}
+
+.submenu li {
+    width: 100%;
+}
+
+.submenu li a {
+    padding: 5px 0; /* Shorter vertical gap between words */
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5); /* Dimmed by default */
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* --- HOVER EFFECT: TEXT GLOW --- */
+.submenu li a:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+    transform: translateX(3px); /* Subtle nudge to show selection */
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.shop-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    margin-right: 25px;
+    transition: opacity 0.3s;
+}
+
+.shop-link:hover {
+    opacity: 0.7;
+}
+
+.hamburger {
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: none; /* Hidden on desktop */
+    z-index: 1001;
+}
+
+/* --- 4. HERO CONTENT (MAKING LIFE MULTIPLANETARY) --- */
+.content {
+    margin-top: auto;
+    margin-bottom: 120px;
+    padding-left: 80px;
+    z-index: 2;
+}
+
+.text-section h1 {
+    font-family: 'Michroma', sans-serif;
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.text-section p {
+    font-size: 16px;
+    max-width: 550px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 20px 60px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.explore-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- 5. FULL-WIDTH SECTIONS (Starship, Dragon, etc.) --- */
+.section {
+    width: 100%;
+}
+
+.full-width {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Using scroll instead of fixed to prevent the "jumpy" scroll on mobile */
+    background-attachment: scroll; 
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 100px 0;
+}
+
+.full-width::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    padding: 0 50px;
+}
+
+.text-content {
+    max-width: 550px;
+}
+
+.text-content h2 {
+    font-family: 'Michroma', sans-serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.text-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- 6. COMPANY STATS --- */
+.company-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    font-family: 'Michroma', sans-serif;
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+.stat p {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* --- 7. FOOTER --- */
+.footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: #000;
+    border-top: 1px solid #1a1a1a;
+}
+
+.footer p {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+/* --- 8. MOBILE RESPONSIVE (THE HAMBURGER FIX) --- */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 20px 30px;
+    }
+
+    .hamburger {
+        display: block; /* Shows icon on mobile */
+    }
+
+    /* Mobile Menu Overlay */
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Start hidden off-screen */
+        width: 100%;
+        max-width: 300px;
+        height: 100vh;
+        background: #000;
+        padding: 100px 40px;
+        transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 999;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+
+    /* JavaScript toggles this class */
+    .menu.active {
+        right: 0;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 30px;
+        text-align: right;
+    }
+
+    .menu ul li a {
+        font-size: 18px;
+    }
+
+    /* Mobile Dropdowns */
+    .dropdown .submenu {
+        position: static;
+        background: transparent;
+        display: none; /* Only show on click/hover in mobile if needed */
+        max-height: none;
+        padding-left: 20px;
+    }
+
+    .dropdown:hover .submenu {
+        display: block;
+        border-top: none;
+    }
+
+    .submenu li a {
+        font-size: 14px;
+        padding: 8px 0;
+    }
+
+    /* Hero Text Adjustments */
+    .content {
+        padding-left: 30px;
+        padding-right: 30px;
+        text-align: center;
+    }
+
+    .text-section h1 {
+        font-size: 36px;
+    }
+
+    .text-section p {
+        margin: 0 auto 30px auto;
+    }
+
+    /* Section Text Adjustments */
+    .container {
+        padding: 0 30px;
+        text-align: center;
+    }
+
+    .text-content {
+        margin: 0 auto;
+    }
+
+    .text-content h2 {
+        font-size: 32px;
+    }
+
+    .company-stats {
+        justify-content: center;
+        gap: 30px;
+    }
+}
+
+/* --- 9. UTILITY: SMOOTH FADE FOR BUTTONS --- */
+a {
+    outline: none;
+}
